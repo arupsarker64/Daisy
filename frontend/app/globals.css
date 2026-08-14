@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  --font-logo: var(--font-logo), ui-serif, Georgia, serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-price: var(--price);
+  --color-sale: var(--sale);
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}
+
+:root {
+  --background: #FFFFFF;
+  --foreground: #333333;
+  --primary: #7EACCA; /* Steel blue */
+  --secondary: #F8F9FA; /* Light grey for sections */
+  --accent: #222222; /* Dark charcoal for buttons */
+  --price: #28A745; /* Vibrant green for prices */
+  --sale: #FFC107; /* Golden yellow for sale badges */
+}
+
+@layer base {
+  body {
+    color: var(--foreground);
+    background: var(--background);
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: #111;
+  }
+}
+
+.logo-text {
+  font-family: var(--font-logo);
+}
+
+/* Custom Utilities */
+.btn-primary {
+  @apply inline-flex items-center justify-center px-6 py-3 bg-primary text-white hover:bg-primary/90 transition-all duration-300 font-medium text-sm;
+}
+
+.btn-dark {
+  @apply inline-flex items-center justify-center px-6 py-3 bg-accent text-white hover:bg-black transition-all duration-300 font-medium text-sm;
+}
+
+html {
+  scroll-behavior: smooth;
+}
